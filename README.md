@@ -1,54 +1,51 @@
-# Remotion video
+# Claude 剪视频过程 — Remotion recreation
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+A 30.067-second, 1280×720 / 30 fps recreation of the hand-drawn editing animation associated with Motion Face recording `e3ee409a-50f7-4b4a-af27-288226e47a57`.
 
-Welcome to your Remotion project!
+## Run
 
-## Commands
+Requires Node.js 22.13+ and npm.
 
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
-```
-
-**Start Preview**
-
-```console
+```sh
+npm ci
 npm run dev
 ```
 
-**Render video**
+Open the Studio URL printed in the terminal and select **ClaudeEditor**.
 
-```console
-npx remotion render
+## Render
+
+```sh
+npm run render
+npm run still -- --frame=420
+npm run lint
 ```
 
-**Upgrade Remotion**
+The MP4 is written to `out/claude-editor.mp4`; the still is written to `out/preview.png`. The first render downloads Remotion's bundled Chrome Headless Shell. All media and the font are local; rendering has no dependency on a signed video URL.
 
-```console
-npx remotion upgrade
-```
+## Source structure
 
-## Docs
+- `src/EditorFilm.tsx`: editable React/SVG scene, media bin, phone, inspector sliders, waveform timeline, articulated assistant, camera, overlays and closing note.
+- `src/Root.tsx`: composition registration, duration and canvas configuration.
+- `public/*.png`: four static illustration plates cropped from the user-supplied reference. The complete reference video is not bundled or replayed.
+- `public/soundtrack.m4a`: audio extracted from the supplied reference, retained for timing.
+- `public/handwriting.ttf`: LXGW WenKai Lite, distributed under the included SIL Open Font License.
+- `docs/reference-analysis.md`: visual breakdown, timing and known differences.
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+All animation is driven by Remotion frame time, with clamped interpolation and deterministic decorative motion. UI, typography, timeline and assistant are reconstructed in code. Illustration plates retain the reference artwork; the assistant is an independent SVG approximation. This is a close structural recreation, not a pixel-identical reconstruction of every hand-drawn stroke or every illustration pose.
 
-## Help
+Some generated internals (thumbnail repeats, waveform bars and decorative sparkles) are controlled by their parent component rather than independent Studio layers. The title and closing note expose Studio selection; all component values can be edited in source.
 
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
+## Reference and asset provenance
 
-## Issues
+Reference page: https://motionface.cc/?recording=e3ee409a-50f7-4b4a-af27-288226e47a57
 
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
+The reference artwork and audio remain the property of their original rightsholders; this repository does not claim ownership or grant a new license for them. The reference was supplied by the user for this recreation. Signed URLs, API binding credentials and GitHub credentials are intentionally excluded.
 
-## License
+## Verified preview
 
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+![Rendered editor frame](preview/editor.jpg)
+
+[Download or view the rendered recreation](preview/claude-editor.mp4).
+
+Validation: ESLint and TypeScript passed. Full H.264/AAC render completed, 1280×720, 30 fps, 902 video frames. Video timeline duration is 30.067 seconds; MP4 container duration is 30.080 seconds because of AAC packet boundaries. Representative frames were inspected for asset framing, Chinese lettering, slider state and closing layout.
